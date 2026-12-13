@@ -5,7 +5,7 @@
 **纯粹 Rust 编写的轻量级 macOS 原生磁盘空间分析与安全清理工具**
 
 [![Release](https://img.shields.io/github/v/release/MistRipple/tido-releases?label=Release&color=0a84ff)](https://github.com/MistRipple/tido-releases/releases/latest)
-[![Platform](https://img.shields.io/badge/macOS-13.0%2B%20Apple%20Silicon-black?logo=apple)](https://github.com/MistRipple/tido-releases)
+[![Platform](https://img.shields.io/badge/macOS-13.0%2B%20Universal%202-black?logo=apple)](https://github.com/MistRipple/tido-releases)
 [![Tech](https://img.shields.io/badge/Rust-Pure%20Native%20AppKit-orange?logo=rust)](https://github.com/MistRipple/tido-releases)
 [![Feedback](https://img.shields.io/badge/Issues-问题反馈与建议-green)](https://github.com/MistRipple/tido-releases/issues/new/choose)
 
@@ -64,38 +64,23 @@ Tido 是 **MistRipple** 套件下的纯粹 Rust + AppKit 原生 macOS 磁盘空�
   - **空间变化**：本机保存历史扫描快照，按「全部 / 增大 / 减小」对比目录体积增减，支持一键跳转原模块复查或清除快照。
   - **偏好设置**：中/英文切换、外观（跟随系统 / 浅色 / 深色）、逐项管理保护路径（支持单条移除保护与访达定位）以及基于 Ed25519 签名验证的应用内自动更新。
 
-### 安装与使用
+### 安装与升级
 
-#### 方式一：Homebrew Cask（推荐）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 Tido 1.0.1 通用安装包](https://github.com/MistRipple/tido-releases/releases/download/v1.0.1/Tido-v1.0.1-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/tido-releases/releases/tag/v1.0.1) · [查看最新版](https://github.com/MistRipple/tido-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Tido.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
+
+**使用 Homebrew 安装**
 
 ```bash
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/tido
-brew install --cask MistRipple/tap/tido
+brew install --cask mistripple/tap/tido
 ```
 
-> **提示**：当前尚未开启 Apple 开发者公证，Homebrew 安装或更新后若系统提示无法验证开发者，请执行去隔离命令后启动：
-> ```bash
-> xattr -dr com.apple.quarantine /Applications/Tido.app
-> open -a Tido
-> ```
-
-升级与卸载：
-
-```bash
-brew upgrade --cask MistRipple/tap/tido
-brew uninstall --cask MistRipple/tap/tido
-# 如需连带清理本地偏好设置、缓存与历史快照，请加 --zap
-brew uninstall --cask --zap MistRipple/tap/tido
-```
-
-#### 方式二：手动下载 DMG
-
-前往 [Latest Release](https://github.com/MistRipple/tido-releases/releases/latest) 下载 `Tido-v<version>-arm64.dmg`（或 `.zip`），拖入 `/Applications`，首次打开前执行一次去隔离命令：
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Tido.app
-```
+升级用 `brew upgrade --cask mistripple/tap/tido`，卸载用 `brew uninstall --cask mistripple/tap/tido`。
 
 ### 安全边界与声明
 
@@ -129,26 +114,14 @@ Tido is a pure Rust + native AppKit macOS disk analyzer and conservative cleaner
 
 ### Installation
 
-#### Homebrew Cask
+[Download Tido 1.0.1 for macOS](https://github.com/MistRipple/tido-releases/releases/download/v1.0.1/Tido-v1.0.1-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/tido-releases/releases/tag/v1.0.1) · [Latest release](https://github.com/MistRipple/tido-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Tido.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
 ```bash
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/tido
-brew install --cask MistRipple/tap/tido
+brew install --cask mistripple/tap/tido
 ```
 
-Because the app is not Apple-notarized yet, strip the quarantine attribute after installing or upgrading:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Tido.app
-open -a Tido
-```
-
-#### Manual Download
-
-Download `Tido-v<version>-arm64.dmg` from [Latest Release](https://github.com/MistRipple/tido-releases/releases/latest), drag `Tido.app` into `/Applications`, and run `xattr -dr com.apple.quarantine /Applications/Tido.app`.
-
-### Requirements
-
-- macOS 13.0 (Ventura) or newer
-- Apple Silicon (`arm64`)
+To upgrade, run `brew upgrade --cask mistripple/tap/tido`. To uninstall, run `brew uninstall --cask mistripple/tap/tido`.
